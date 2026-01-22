@@ -164,7 +164,7 @@ params:
     content: |-
       I’m Joe. I like building things, whether it’s a bike, a home lab, or a cloud environment. I enjoy learning about how things work beneath the surface and using automation to remove the boring bits.
       
-      I am moving from governance and audit work into hands-on networking, cloud, and security engineering.
+      I am combining my background in governance and audit with hands-on networking, cloud, and security engineering. 
       
       When I’m not learning or building, I’m usually cycling around Hampshire, drinking coffee, or being outsmarted by two children.
     skills:
@@ -172,10 +172,10 @@ params:
       title: "Recently I've been working with:"
       items:
         - "Terraform"
-        - "Entra ID"
+        - "Entra ID and AD DS"
         - "Azure security and governance tooling"
-        - "Cisco networking fundamentals"
-        - "Linux upskilling challenge"
+        - "Cisco networking"
+        - "Linux server administration"
 
   # Experience
   # experience:
