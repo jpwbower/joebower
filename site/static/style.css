@@ -1,0 +1,17 @@
+/* Let the introduction end with the photo or the copy, whichever is taller. */
+#hero {
+    min-height: 0;
+}
+
+#hero h2 {
+    text-wrap: balance;
+}
+
+/* The theme stacks Bootstrap spacing on the section and its inner row. */
+#about {
+    padding-block: 0 !important;
+}
+
+#about .row {
+    padding-block: 1.25rem !important;
+}

@@ -60,7 +60,8 @@ Menus:
 
 params:
   title: "Joe Bower"
-  description: Personal site for Joe Bower
+  description: "Joe Bower. Cyclist. Builder of things digital and physical. Coffee drinker."
+  customCSS: true
   # staticPath: ""  # The path to serve the static files from
   favicon: "/fav.png"
 
@@ -133,10 +134,10 @@ params:
   # Hero
   hero:
     enable: true
-    intro: "Hi, I am"
+    intro: "Hi, I'm"
     title: "Joe."
     subtitle: "Cyclist. Builder of things digital and physical. Coffee drinker."
-    content: "Avid roadie. Now building the stuff I used to audit, with a focus on identity, cloud, networking, and automation."
+    content: "Avid roadie. Now building the stuff I used to audit."
     image: /headshot.jpg
     bottomImage:
       enable: true
@@ -160,22 +161,14 @@ params:
   about:
     enable: true
     title: "About Me"
-    image: "/images/me.png"
     content: |-
-      I’m Joe. I like building things, whether it’s a bike, a home lab, or a cloud environment. I enjoy learning about how things work beneath the surface and using automation to remove the boring bits.
-      
-      I am combining my background in governance and audit with hands-on networking, cloud, and security engineering. 
-      
-      When I’m not learning or building, I’m usually cycling around Hampshire, drinking coffee, or being outsmarted by two children.
-    skills:
-      enable: true
-      title: "Recently I've been working with:"
-      items:
-        - "Terraform"
-        - "Entra ID and AD DS"
-        - "Azure security and governance tooling"
-        - "Cisco networking"
-        - "Linux server administration"
+      I like understanding how things work, building them myself and, wherever possible, making them run themselves.
+
+      I work in authentication engineering, having spent much of my career in security, risk and audit.
+
+      Outside work, I've been building systems that allow AI agents to develop, test and maintain software autonomously. I'm curious how much one person can build and operate with a small army of AI agents and a frankly unreasonable amount of computing infrastructure at home.
+
+      Otherwise, you'll usually find me cycling around Hampshire, drinking coffee or being outsmarted by my two boys.
 
   # Experience
   # experience:
@@ -391,7 +384,7 @@ params:
       path: "blogs"
       count: 3
       title: Recent Posts
-      enable: true
+      enable: false
       disableFeaturedImage: false
     socialNetworks:
       #github: https://github.com
