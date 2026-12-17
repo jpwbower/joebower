@@ -66,7 +66,7 @@ kbd {font:inherit;border:2px solid;padding:0 8px;border-radius:5px}
 .scene nav .sprite {
   display:block;aspect-ratio:1;
   position:relative;z-index:1;width:100%;margin-bottom:12px;
-  background:url(poses.png) 3% top/300% 200% no-repeat;
+  background:url(poses.png?v=1) 3% top/300% 200% no-repeat;
   image-rendering:pixelated;top:3%;animation:sip 13s steps(1) infinite;
 }
 .scene nav a:last-child .sprite {
