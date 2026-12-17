@@ -6,7 +6,7 @@
   <title>{{ if .IsHome }}Character Selection{{ else }}{{ .Title }}{{ end }} · bower.im</title>
   <meta name="description" content="{{ .Description }}">
   <link rel="icon" href="{{ "fav.png" | relURL }}">
-  <link rel="stylesheet" href="{{ "family/site.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "family/site.css" | relURL }}?v={{ readFile "static/family/site.css" | md5 }}">
   <script src="{{ "family/navigation.js" | relURL }}"></script>
 </head>
 <body class="{{ if .IsHome }}scene{{ else }}bio{{ end }}">
