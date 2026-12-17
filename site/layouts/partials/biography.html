@@ -1,0 +1,31 @@
+{{ $joe := eq .File.ContentBaseName "joe" }}
+{{ $hero := site.Params.hero }}
+<main>
+  <a class="back" href="{{ site.Home.RelPermalink }}">← &nbsp;Character selection</a>
+  <article>
+    <div class="intro">
+      <div>
+        <h1>{{ if $joe }}{{ $hero.intro | markdownify }} {{ strings.TrimSuffix "." $hero.title }}{{ else }}Hi, I’m {{ .Title }}{{ end }}<span>.</span></h1>
+        {{ if $joe }}
+          <p class="standfirst">{{ $hero.subtitle }}&nbsp;<svg class="cup" viewBox="0 0 14 19" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges">
+            <path d="M4 0h1v1H4v1H3v1h1v1h1v2H4V4H3V3H2V2h1V1h1zM8 0h1v1H8v1H7v1h1v1h1v2H8V4H7V3H6V2h1V1h1z"/>
+            <path fill-rule="evenodd" d="M0 6h11v1h2v1h1v3h-1v1h-2v1h-1v1H9v1H2v-1H1v-1H0zM1 7v6h1v1h7v-1h1V7zm10 1v3h2V8zM0 16h11v1h-1v1H1v-1H0z"/>
+          </svg></p>
+        {{ end }}
+      </div>
+      {{ if $joe }}<img src="{{ $hero.image | relURL }}" alt="Joe Bower" width="320" height="340">{{ end }}
+    </div>
+    <div class="copy">
+      {{ if $joe }}{{ site.Params.about.content | markdownify }}{{ else }}{{ .Content }}{{ end }}
+    </div>
+    {{ if $joe }}
+      <footer>
+        {{ with site.Params.contact }}
+          <p>{{ .content }}</p>
+          <a href="{{ .btnLink }}">{{ .btnName }} ↗</a>
+        {{ end }}
+        <a href="{{ site.Params.footer.socialNetworks.linkedin }}">LinkedIn ↗</a>
+      </footer>
+    {{ end }}
+  </article>
+</main>
