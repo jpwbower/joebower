@@ -33,9 +33,12 @@ kbd {font:inherit;border:2px solid;padding:0 8px;border-radius:5px}
   --floor:#081b29;
   background:var(--floor);
 }
+.scene:after,.sky {
+  position:absolute;left:0;bottom:21%;width:100%;height:79%;
+}
+.sky {pointer-events:none;image-rendering:pixelated}
 .scene:after {
-  content:"";position:absolute;z-index:-1;
-  inset:0 0 21%;height:auto;background:url(home.png) center bottom/100% 200% no-repeat;
+  content:"";z-index:-1;background:url(home.png) center bottom/100% 200% no-repeat;
   filter:none;mask-image:linear-gradient(black 94%,transparent);
 }
 .light .scene {--floor:#142331}
@@ -93,8 +96,8 @@ kbd {font:inherit;border:2px solid;padding:0 8px;border-radius:5px}
 @media (max-aspect-ratio: 1/1) {
   .scene {--size:min(46vw,29svh);background:linear-gradient(#142551 10%,#081b29 57%)}
   .light .scene {background:linear-gradient(#74b3fa 41%,#142331 56%)}
+  .scene:after,.sky {bottom:40%;height:min(39svh,65vw)}
   .scene:after {
-    top:auto;bottom:40%;height:min(39svh,65vw);
     mask-image:linear-gradient(transparent,black 22%,black 93%,transparent);
   }
   .scene nav {bottom:8%;--accent:#a2f2cc}
