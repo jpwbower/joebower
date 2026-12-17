@@ -1,0 +1,183 @@
+@font-face {font-family:Jersey;src:url(jersey.woff2)}
+* {box-sizing:border-box}
+html {
+  --bg:#12142e; --ink:#fff3dc; --accent:#a2f2cc;
+}
+body {
+  margin:0; position:relative; isolation:isolate; background:var(--bg);
+  color:var(--ink); font:26px/1 Jersey,monospace;
+}
+.light {--bg:#fff5e4; --ink:#191a31; --accent:#177050;}
+.light .sun,html:not(.light) .moon {display:none}
+a,button {color:inherit; text-decoration:none; cursor:pointer}
+a:focus-visible,button:focus-visible {outline:3px dashed var(--accent);outline-offset:5px}
+header {position:absolute;top:0;width:100%;display:flex;align-items:center;padding:16px 3vw;gap:22px;z-index:1}
+.brand {display:flex;align-items:center;gap:10px;margin-right:auto;font:34px/1 Jersey,monospace}
+[hidden] {display:none!important}
+button {display:grid;place-items:center;background:none;border:0;width:44px;height:44px}
+main {display:grid;place-items:center;min-height:100svh;padding:84px 0}
+h1 {font:normal clamp(52px,min(11svh,17vw),116px)/.75 Jersey,monospace;margin:0}
+nav {display:flex;justify-content:center;margin:clamp(50px,7svh,74px) auto 3.5svh}
+nav a {position:relative;font-size:clamp(36px,6svh,64px)}
+.scene .active:before {
+  content:"";position:absolute;left:50%;top:-26px;transform:translateX(-50%);
+  width:30px;height:20px;background:var(--accent);
+  clip-path:polygon(0 0,100% 0,100% 25%,83% 25%,83% 50%,67% 50%,67% 75%,58% 75%,58% 100%,42% 100%,42% 75%,33% 75%,33% 50%,17% 50%,17% 25%,0 25%);
+}
+.hint {font-size:clamp(19px,3svh,28px)}
+kbd {font:inherit;border:2px solid;padding:0 8px;border-radius:5px}
+@media (pointer:coarse) {.hint {display:none}}
+
+.scene {
+  --size:min(39svh,36vw,390px);
+  --floor:#081b29;
+  background:var(--floor);
+}
+.scene:after {
+  content:"";position:absolute;z-index:-1;
+  inset:0 0 21%;height:auto;background:url(home.png) center bottom/100% 200% no-repeat;
+  filter:none;mask-image:linear-gradient(black 94%,transparent);
+}
+.light .scene {--floor:#142331}
+.light .scene:after {background-position:center top}
+.scene :is(nav,.hint) {color:#fff3dc}
+.scene header {padding-inline:6vw;text-shadow:0 1px 4px var(--bg)}
+.scene main {padding:0;min-height:max(100svh,570px)}
+.scene section {text-align:center;position:absolute;inset:0}
+.scene h1 {position:absolute;top:13%;width:100%}
+.scene nav {position:absolute;bottom:18%;width:100%;margin:0}
+.scene .hint {position:absolute;bottom:7%;width:100%}
+.scene nav a {
+  width:var(--size);
+  transition:transform .16s steps(3);
+}
+.scene nav a.active {
+  transform:translateY(5px) scale(1.035);
+}
+.scene nav a:after {
+  content:"";position:absolute;bottom:calc(1em + 7px);left:20%;width:60%;height:7%;
+  background:#02061688;border-radius:50%;z-index:-1;
+}
+.scene .active:before {animation:float 1.8s steps(4) infinite alternate}
+@keyframes float {to {translate:0 -6px}}
+.scene nav .sprite {
+  display:block;aspect-ratio:1;
+  position:relative;z-index:1;width:100%;margin-bottom:12px;
+  background:url(poses.png) 3% top/300% 200% no-repeat;
+  image-rendering:pixelated;top:3%;animation:sip 13s steps(1) infinite;
+}
+.scene nav a:last-child .sprite {
+  top:0;background-position:2.5% bottom;animation:breeze 8s steps(1) infinite;
+}
+@keyframes sip {
+  0%,46% {background-position:3% top}
+  36%,44% {background-position:50% top}
+  38% {background-position:100% top}
+}
+@keyframes breeze {
+  0%,65% {background-position:2.5% bottom}
+  25%,41%,59% {background-position:49.5% bottom}
+  39%,57% {background-position:99.5% bottom}
+}
+.scene nav a:first-child .sprite:before {
+  content:"";position:absolute;top:37%;left:59%;width:1.4%;height:1.4%;
+  background:#fff;box-shadow:0 -0.08em #fff,-.07em -.14em #fff,-.07em -.22em #fff,0 -.28em #fff;
+  animation:steam 1.8s steps(6) infinite,hideSteam 13s steps(1) infinite;
+}
+@keyframes steam {
+  from {opacity:0}
+  35% {opacity:.75;translate:3px -3px}
+  to {opacity:0;translate:-3px -15px}
+}
+@keyframes hideSteam {36% {visibility:hidden} 46% {visibility:visible}}
+@media (max-aspect-ratio: 1/1) {
+  .scene {--size:min(46vw,29svh);background:linear-gradient(#142551 10%,#081b29 57%)}
+  .light .scene {background:linear-gradient(#74b3fa 41%,#142331 56%)}
+  .scene:after {
+    top:auto;bottom:40%;height:min(39svh,65vw);
+    mask-image:linear-gradient(transparent,black 22%,black 93%,transparent);
+  }
+  .scene nav {bottom:8%;--accent:#a2f2cc}
+  .scene .hint {bottom:2%}
+}
+@media (max-width:600px) {
+  .scene header {gap:5px;padding-inline:3vw}
+  .brand {gap:5px;font-size:24px}
+  .brand svg {width:19px}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*:before,*:after {animation:none!important;transition:none!important}
+}
+
+@font-face {font-family:"DM Sans";src:url(dm-sans.woff2);font-weight:100 1000;font-display:swap}
+@font-face {font-family:"Source Serif 4";src:url(source-serif-4.woff2);font-weight:100 900;font-display:swap}
+.bio {
+  --bg:#091e29; --ink:#faf4e8; --accent:#98e6cc;
+  --muted:#b8c8cc;
+  background:var(--bg);color:var(--ink);
+  min-height:100svh;font:400 1.125rem/1.65 "DM Sans",sans-serif;
+}
+.light .bio {--bg:#faf8f2; --ink:#152832; --muted:#4a5d64; --accent:#136454}
+.bio header {
+  position:static;padding:16px 6vw;justify-content:space-between;
+}
+.bio main {display:block;width:min(88%,820px);margin:auto;padding:clamp(24px,5vh,72px) 0 84px;min-height:0}
+.back {font-size:.98rem;color:var(--accent);font-weight:500}
+.bio a:hover,.bio button:hover {text-decoration:underline;text-underline-offset:5px}
+.intro {
+  display:flex;align-items:center;gap:6%;margin:26px 0 34px;
+  padding-bottom:42px;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);
+}
+.cup {width:.68em;vertical-align:-.06em;margin-left:.12em;color:var(--accent)}
+.intro img {
+  width:34%;height:auto;object-fit:cover;aspect-ratio:1/1.08;
+  clip-path:polygon(
+    0 24px,8px 24px,8px 16px,16px 16px,16px 8px,24px 8px,24px 0,
+    calc(100% - 24px) 0,calc(100% - 24px) 8px,calc(100% - 16px) 8px,
+    calc(100% - 16px) 16px,calc(100% - 8px) 16px,calc(100% - 8px) 24px,100% 24px,
+    100% calc(100% - 24px),calc(100% - 8px) calc(100% - 24px),
+    calc(100% - 8px) calc(100% - 16px),calc(100% - 16px) calc(100% - 16px),
+    calc(100% - 16px) calc(100% - 8px),calc(100% - 24px) calc(100% - 8px),calc(100% - 24px) 100%,
+    24px 100%,24px calc(100% - 8px),16px calc(100% - 8px),16px calc(100% - 16px),
+    8px calc(100% - 16px),8px calc(100% - 24px),0 calc(100% - 24px)
+  );
+}
+.intro h1 {
+  font:600 clamp(3rem,7.1vw,5.25rem)/1.06 "Source Serif 4",Georgia,serif;
+  letter-spacing:-.035em;
+}
+.intro h1 span,footer a {color:var(--accent)}
+.standfirst {font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.21;letter-spacing:-.035em;margin:22px 0 0;text-wrap:balance}
+.copy,footer {max-width:60ch;text-wrap:pretty}
+.copy p {margin:0 0 1.15em}
+footer {margin-top:36px}
+footer a {margin-right:1.5rem;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:680px) {
+  .bio {font-size:1.065rem}
+  .bio header {padding:16px 3vw}
+  .intro {display:block;margin:22px 0 26px;padding-bottom:26px}
+  .intro img {width:100%;aspect-ratio:1;object-position:50% 46%;max-width:390px;margin-top:22px;display:block}
+  .standfirst {margin-top:14px}
+}
+
+/* Cross-document transitions degrade to ordinary links. */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  ::view-transition-old(root) {animation:depart .24s ease-in both}
+  ::view-transition-new(root) {animation:arrive .34s ease-out both}
+  [data-motion=iris]::view-transition-old(root),
+  [data-motion=shutter]::view-transition-old(root) {animation:none}
+  [data-motion=iris]::view-transition-new(root) {animation:iris .46s ease-in-out both;mix-blend-mode:normal}
+  [data-motion=shutter]::view-transition-new(root) {animation:shutter .36s steps(10) both;mix-blend-mode:normal}
+}
+@keyframes depart {to {opacity:0}}
+@keyframes arrive {from {opacity:0;transform:translateY(9px)}}
+@keyframes iris {from {clip-path:circle(0 at var(--origin))} to {clip-path:circle(130vmax at var(--origin))}}
+@keyframes shutter {from {clip-path:inset(49.99% 0)} to {clip-path:inset(0)}}
+html {--origin:50% 50%}
+[data-page=joe] {--origin:38% 52%}
+[data-page=jenny] {--origin:62% 52%}
+@media(max-aspect-ratio:1/1) {
+  [data-page=joe] {--origin:27% 73%}
+  [data-page=jenny] {--origin:73% 73%}
+}

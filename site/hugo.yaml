@@ -1,6 +1,6 @@
-baseURL: "https://joebower.co.uk/"
-languageCode: "en-uk"
-title: "Joe Bower"
+baseURL: "https://bower.im/"
+languageCode: "en-GB"
+title: "bower.im"
 theme: hugo-profile
 
 outputs:
@@ -137,7 +137,6 @@ params:
     intro: "Hi, I'm"
     title: "Joe."
     subtitle: "Cyclist. Builder of things digital and physical. Coffee drinker."
-    content: "Avid roadie. Now building the stuff I used to audit."
     image: /headshot.jpg
     bottomImage:
       enable: true
